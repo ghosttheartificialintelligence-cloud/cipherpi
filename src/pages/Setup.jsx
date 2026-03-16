@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Shield, Wifi, Key, ChevronRight, Loader2 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +19,8 @@ export default function Setup() {
     view_key_public: "",
     spend_key_public: "",
     network: "mainnet",
+    use_tor: false,
+    tor_proxy_url: "",
   });
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
