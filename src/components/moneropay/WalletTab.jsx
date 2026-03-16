@@ -14,6 +14,7 @@ export default function WalletTab() {
   const [amount, setAmount] = useState("");
   const [sending, setSending] = useState(false);
   const [sentMsg, setSentMsg] = useState(null);
+  const [showScanner, setShowScanner] = useState(false);
 
   const { data: wallets = [] } = useQuery({
     queryKey: ["savedWallets"],
