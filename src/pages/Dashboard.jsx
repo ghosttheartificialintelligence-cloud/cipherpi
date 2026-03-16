@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Wifi, WifiOff, RefreshCw, Send, Download, Plus, Shield } from "lucide-react";
+import { Wifi, WifiOff, RefreshCw, SendHorizonal, Download, Plus, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BalanceCard from "@/components/wallet/BalanceCard";
 import TxList from "@/components/wallet/TxList";
