@@ -59,6 +59,18 @@ export default function Dashboard() {
     setSyncing(false);
   };
 
+  const handleGitHubSync = async () => {
+    setGithubSyncing(true);
+    setGithubMsg(null);
+    try {
+      const res = await base44.functions.invoke('syncToGitHub', {});
+      setGithubMsg({ ok: true, text: `Synced → ${res.data.file}` });
+    } catch (e) {
+      setGithubMsg({ ok: false, text: e.message || 'Sync failed' });
+    }
+    setGithubSyncing(false);
+  };
+
   if (!wallet) return <NoWallet />;
 
   return (
