@@ -283,6 +283,8 @@ export default function Send() {
           <ShieldCheck className="w-4 h-4 text-orange-400 inline mr-1" />
           {isAirGapped
             ? "Air-gapped: unsigned TX details are prepared here, signed offline on Pi, then pasted back to broadcast."
+            : isBluetooth
+            ? "Bluetooth P2P: transaction details are exchanged directly with the recipient's nearby device — no internet needed."
             : "Private keys never leave your Pi vault. This device only sees signed transactions."
           }
         </div>
