@@ -106,7 +106,21 @@ export default function Setup() {
                 <div className="text-xs opacity-60 mt-0.5">Manually transfer signed TX via USB/QR</div>
               </button>
             </div>
+            {/* Bluetooth — full width below */}
+            <button
+              type="button"
+              onClick={() => set("signing_mode", "bluetooth")}
+              className={`w-full rounded-xl p-3 text-left border transition-all ${
+                form.signing_mode === "bluetooth"
+                  ? "border-blue-500 bg-blue-500/10 text-blue-400"
+                  : "border-gray-700 bg-gray-800 text-gray-500"
+              }`}
+            >
+              <div className="font-semibold text-sm">🔵 Bluetooth P2P</div>
+              <div className="text-xs opacity-60 mt-0.5">Send XMR directly to a nearby device — cash-like, no internet needed</div>
+            </button>
           </div>
+        </div>
 
           {form.signing_mode === "local_network" && (
             <>
