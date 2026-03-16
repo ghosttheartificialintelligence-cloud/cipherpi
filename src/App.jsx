@@ -39,7 +39,7 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-      <Route path="/" element={<Dashboard />} />
+      <Route path="/" element={<MoneroPay />} />
       <Route path="/Dashboard" element={<Dashboard />} />
       <Route path="/Send" element={<Send />} />
       <Route path="/Receive" element={<Receive />} />
