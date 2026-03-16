@@ -86,14 +86,20 @@ export default function Setup() {
               className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono" />
           </div>
           <div>
-            <Label className="text-gray-300 mb-1 block">Network</Label>
+            <Label className="text-gray-300 mb-1 block">Pi Vault Network</Label>
+            <p className="text-xs text-gray-500 mb-2">Tells your Pi which Monero daemon to connect to. Has no effect on this app.</p>
             <div className="flex gap-2">
-              {["mainnet", "stagenet", "testnet"].map((n) => (
-                <button key={n} onClick={() => set("network", n)}
-                  className={`flex-1 py-2 rounded-xl text-sm font-semibold border transition-all ${
-                    form.network === n ? "border-orange-500 bg-orange-500/10 text-orange-400" : "border-gray-700 bg-gray-800 text-gray-500"
+              {[
+                { value: "mainnet", desc: "Real XMR" },
+                { value: "stagenet", desc: "Test funds" },
+                { value: "testnet", desc: "Dev only" },
+              ].map((n) => (
+                <button key={n.value} onClick={() => set("network", n.value)}
+                  className={`flex-1 py-2 px-1 rounded-xl text-sm font-semibold border transition-all flex flex-col items-center gap-0.5 ${
+                    form.network === n.value ? "border-orange-500 bg-orange-500/10 text-orange-400" : "border-gray-700 bg-gray-800 text-gray-500"
                   }`}>
-                  {n}
+                  <span>{n.value}</span>
+                  <span className="text-xs font-normal opacity-60">{n.desc}</span>
                 </button>
               ))}
             </div>
