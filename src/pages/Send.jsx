@@ -107,7 +107,12 @@ export default function Send() {
         <ArrowLeft className="w-4 h-4" /> Back
       </button>
       <h1 className="text-2xl font-bold mb-1">Send XMR</h1>
-      <p className="text-gray-500 text-sm mb-6">Signed by your Pi vault over local WiFi</p>
+      <div className="flex items-center gap-2 mb-6">
+        <p className="text-gray-500 text-sm">Signed by your Pi vault over local WiFi</p>
+        {wallet?.use_tor && (
+          <span className="text-xs bg-purple-500/20 border border-purple-500/30 text-purple-400 rounded-full px-2 py-0.5 font-semibold">⬛ Tor</span>
+        )}
+      </div>
 
       <div className="space-y-5">
         <div>
