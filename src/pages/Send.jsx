@@ -183,8 +183,8 @@ export default function Send() {
         >
           {status === "signing" && <><Loader2 className="w-4 h-4 animate-spin" /> Signing on Vault...</>}
           {status === "broadcasting" && <><Loader2 className="w-4 h-4 animate-spin" /> Broadcasting...</>}
-          {!status && <><Send className="w-4 h-4" /> Sign & Send</>}
-          {status === "error" && <><Send className="w-4 h-4" /> Retry</>}
+          {!status && <><SendHorizonal className="w-4 h-4" /> Sign & Send</>}
+          {status === "error" && <><SendHorizonal className="w-4 h-4" /> Retry</>}
         </Button>
       </div>
     </div>
