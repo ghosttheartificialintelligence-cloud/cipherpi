@@ -296,8 +296,8 @@ export default function Send() {
         >
           {status === "signing" && <><Loader2 className="w-4 h-4 animate-spin" /> Signing on Vault...</>}
           {status === "broadcasting" && <><Loader2 className="w-4 h-4 animate-spin" /> Broadcasting...</>}
-          {(!status || status === "error") && isAirGapped && <><SendHorizonal className="w-4 h-4" /> Prepare TX for Signing</>}
-          {(!status || status === "error") && !isAirGapped && <><SendHorizonal className="w-4 h-4" /> Sign & Send</>}
+          {(!status || status === "error") && (isAirGapped || isBluetooth) && <><SendHorizonal className="w-4 h-4" /> {isBluetooth ? "Prepare Bluetooth TX" : "Prepare TX for Signing"}</>}
+          {(!status || status === "error") && !isAirGapped && !isBluetooth && <><SendHorizonal className="w-4 h-4" /> Sign & Send</>}
         </Button>
       </div>
     </div>
