@@ -94,6 +94,7 @@ export default function Setup() {
                 <div className="text-xs opacity-60 mt-0.5">Pi signs over WiFi automatically</div>
               </button>
               <button
+                type="button"
                 onClick={() => set("signing_mode", "air_gapped")}
                 className={`rounded-xl p-3 text-left border transition-all ${
                   form.signing_mode === "air_gapped"
