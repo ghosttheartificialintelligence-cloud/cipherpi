@@ -122,7 +122,6 @@ export default function Setup() {
               <div className="text-xs opacity-60 mt-0.5">Send XMR directly to a nearby device — cash-like, no internet needed</div>
             </button>
           </div>
-        </div>
 
           {form.signing_mode === "local_network" && (
             <>
