@@ -98,6 +98,25 @@ export default function Setup() {
               ))}
             </div>
           </div>
+          {/* Tor toggle */}
+          <div className="bg-gray-800/60 border border-gray-700 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-white">Route via Tor</p>
+                <p className="text-xs text-gray-500 mt-0.5">Broadcast transactions through a Tor node for extra anonymity</p>
+              </div>
+              <Switch checked={form.use_tor} onCheckedChange={(v) => set("use_tor", v)} />
+            </div>
+            {form.use_tor && (
+              <div>
+                <Label className="text-gray-300 mb-1 block text-xs">Tor Node / .onion Endpoint</Label>
+                <Input value={form.tor_proxy_url} onChange={(e) => set("tor_proxy_url", e.target.value)}
+                  placeholder="http://xmrnode.onion:18081"
+                  className="bg-gray-900 border-gray-600 text-white rounded-xl font-mono text-xs" />
+              </div>
+            )}
+          </div>
+
           <Button onClick={() => setStep(2)} disabled={!form.vault_ip}
             className="w-full bg-orange-500 hover:bg-orange-600 h-12 rounded-xl font-semibold gap-2">
             Next <ChevronRight className="w-4 h-4" />
