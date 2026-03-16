@@ -66,7 +66,10 @@ export default function Setup() {
         <div className="space-y-5">
           <div className="bg-gray-800/60 border border-orange-500/20 rounded-2xl p-4 text-sm text-gray-300 mb-4">
             <Wifi className="w-4 h-4 text-orange-400 inline mr-2" />
-            Your Raspberry Pi runs a local signing server. Enter its local IP address to connect over your private WiFi network. Keys never leave the Pi.
+            {form.signing_mode === "air_gapped"
+              ? "Air-gapped mode: your Pi never connects to this device. Transactions are signed offline and transferred manually."
+              : "Your Raspberry Pi runs a local signing server. Enter its local IP address to connect over your private WiFi network. Keys never leave the Pi."
+            }
           </div>
 
           <div>
