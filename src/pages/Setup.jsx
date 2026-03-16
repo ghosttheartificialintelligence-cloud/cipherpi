@@ -13,6 +13,7 @@ export default function Setup() {
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     label: "My XMR Vault",
+    signing_mode: "local_network",
     vault_ip: "",
     vault_port: "18082",
     primary_address: "",
