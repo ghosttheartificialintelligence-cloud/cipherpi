@@ -164,7 +164,7 @@ export default function Setup() {
             )}
           </div>
 
-          <Button onClick={() => setStep(2)} disabled={!form.vault_ip}
+          <Button onClick={() => setStep(2)} disabled={form.signing_mode === "local_network" && !form.vault_ip}
             className="w-full bg-orange-500 hover:bg-orange-600 h-12 rounded-xl font-semibold gap-2">
             Next <ChevronRight className="w-4 h-4" />
           </Button>
