@@ -134,6 +134,7 @@ export default function Dashboard() {
       <div className="px-4">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider">Recent Transactions</h2>
+          <Link to="/History" className="text-xs text-orange-400 hover:text-orange-300">View all →</Link>
         </div>
         <TxList transactions={transactions} />
       </div>
