@@ -102,7 +102,7 @@ export default function Send() {
   const handleSend = async () => {
     setErrorMsg("");
     try {
-      if (isAirGapped) {
+      if (isAirGapped || isBluetooth) {
         handlePrepareAirGap();
       } else {
         await handleSendNetwork();
