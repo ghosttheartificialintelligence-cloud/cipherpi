@@ -82,6 +82,7 @@ export default function Setup() {
             <Label className="text-gray-300 mb-2 block">Cold Storage Signing Mode</Label>
             <div className="grid grid-cols-2 gap-2">
               <button
+                type="button"
                 onClick={() => set("signing_mode", "local_network")}
                 className={`rounded-xl p-3 text-left border transition-all ${
                   form.signing_mode === "local_network"
