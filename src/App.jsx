@@ -43,6 +43,7 @@ const AuthenticatedApp = () => {
       <Route path="/Send" element={<Send />} />
       <Route path="/Receive" element={<Receive />} />
       <Route path="/Setup" element={<Setup />} />
+      <Route path="/History" element={<History />} />
       {/* Add your page Route elements here */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
