@@ -87,6 +87,16 @@ export default function Dashboard() {
             variant="ghost"
             size="icon"
             className="text-gray-400 hover:text-white"
+            title="Sync to GitHub"
+            onClick={handleGitHubSync}
+            disabled={githubSyncing}
+          >
+            <Github className={`w-4 h-4 ${githubSyncing ? "animate-pulse" : ""}`} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-gray-400 hover:text-white"
             onClick={handleSync}
             disabled={syncing}
           >
