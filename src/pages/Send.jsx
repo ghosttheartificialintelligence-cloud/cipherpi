@@ -199,12 +199,17 @@ export default function Send() {
         <ArrowLeft className="w-4 h-4" /> Back
       </button>
       <h1 className="text-2xl font-bold mb-1">Send XMR</h1>
-      <div className="flex items-center gap-2 mb-6">
+      <div className="flex items-center gap-2 mb-6 flex-wrap">
         <p className="text-gray-500 text-sm">
-          {isAirGapped ? "Air-gapped signing — keys never touch this device" : "Signed by your Pi vault over local WiFi"}
+          {isAirGapped ? "Air-gapped signing — keys never touch this device"
+            : isBluetooth ? "Bluetooth P2P — send directly to a nearby device"
+            : "Signed by your Pi vault over local WiFi"}
         </p>
         {isAirGapped && (
           <span className="text-xs bg-orange-500/20 border border-orange-500/30 text-orange-400 rounded-full px-2 py-0.5 font-semibold">🔒 Air-Gap</span>
+        )}
+        {isBluetooth && (
+          <span className="text-xs bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-full px-2 py-0.5 font-semibold">🔵 Bluetooth</span>
         )}
         {wallet?.use_tor && (
           <span className="text-xs bg-purple-500/20 border border-purple-500/30 text-purple-400 rounded-full px-2 py-0.5 font-semibold">⬛ Tor</span>
