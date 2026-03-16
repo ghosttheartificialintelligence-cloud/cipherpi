@@ -46,8 +46,11 @@ export default function Send() {
 
       setStatus("broadcasting");
 
-      // Step 2: Broadcast signed TX
-      const broadcastRes = await fetch(`http://${wallet.vault_ip}:${wallet.vault_port || "18082"}/broadcast`, {
+      // Step 2: Broadcast signed TX (via Tor node if configured)
+      const broadcastBase = wallet.use_tor && wallet.tor_proxy_url
+        ? wallet.tor_proxy_url.replace(/\/$/, "")
+        : `http://${wallet.vault_ip}:${wallet.vault_port || "18082"}`;
+      const broadcastRes = await fetch(`${broadcastBase}/broadcast`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ signed_tx }),
