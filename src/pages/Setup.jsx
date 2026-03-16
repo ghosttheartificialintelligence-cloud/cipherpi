@@ -141,6 +141,13 @@ export default function Setup() {
             </>
           )}
 
+          {form.signing_mode === "bluetooth" && (
+            <div className="bg-blue-900/30 border border-blue-500/20 rounded-2xl p-4 text-sm text-gray-300 space-y-2">
+              <p className="font-semibold text-blue-300">🔵 Bluetooth P2P Mode</p>
+              <p className="text-xs text-gray-400">When sending, this app will broadcast your transaction details over Bluetooth to a nearby recipient's device. The recipient confirms and the signed TX is returned for broadcast — just like exchanging cash in person. Both devices must have Bluetooth enabled.</p>
+            </div>
+          )}
+
           {form.signing_mode === "air_gapped" && (
             <div className="bg-gray-800/60 border border-orange-500/20 rounded-2xl p-4 text-sm text-gray-300">
               <p className="font-semibold text-orange-300 mb-1">🔒 Air-Gapped Mode</p>
