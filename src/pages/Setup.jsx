@@ -74,18 +74,58 @@ export default function Setup() {
             <Input value={form.label} onChange={(e) => set("label", e.target.value)}
               className="bg-gray-800 border-gray-700 text-white rounded-xl" />
           </div>
+          {/* Signing Mode */}
           <div>
-            <Label className="text-gray-300 mb-1 block">Pi Vault IP (local network)</Label>
-            <Input value={form.vault_ip} onChange={(e) => set("vault_ip", e.target.value)}
-              placeholder="e.g. 192.168.1.50"
-              className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono" />
+            <Label className="text-gray-300 mb-2 block">Cold Storage Signing Mode</Label>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => set("signing_mode", "local_network")}
+                className={`rounded-xl p-3 text-left border transition-all ${
+                  form.signing_mode === "local_network"
+                    ? "border-orange-500 bg-orange-500/10 text-orange-400"
+                    : "border-gray-700 bg-gray-800 text-gray-500"
+                }`}
+              >
+                <div className="font-semibold text-sm">📡 Local Network</div>
+                <div className="text-xs opacity-60 mt-0.5">Pi signs over WiFi automatically</div>
+              </button>
+              <button
+                onClick={() => set("signing_mode", "air_gapped")}
+                className={`rounded-xl p-3 text-left border transition-all ${
+                  form.signing_mode === "air_gapped"
+                    ? "border-orange-500 bg-orange-500/10 text-orange-400"
+                    : "border-gray-700 bg-gray-800 text-gray-500"
+                }`}
+              >
+                <div className="font-semibold text-sm">🔒 Air-Gapped</div>
+                <div className="text-xs opacity-60 mt-0.5">Manually transfer signed TX via USB/QR</div>
+              </button>
+            </div>
           </div>
-          <div>
-            <Label className="text-gray-300 mb-1 block">Port</Label>
-            <Input value={form.vault_port} onChange={(e) => set("vault_port", e.target.value)}
-              placeholder="18082"
-              className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono" />
-          </div>
+
+          {form.signing_mode === "local_network" && (
+            <>
+              <div>
+                <Label className="text-gray-300 mb-1 block">Pi Vault IP (local network)</Label>
+                <Input value={form.vault_ip} onChange={(e) => set("vault_ip", e.target.value)}
+                  placeholder="e.g. 192.168.1.50"
+                  className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono" />
+              </div>
+              <div>
+                <Label className="text-gray-300 mb-1 block">Port</Label>
+                <Input value={form.vault_port} onChange={(e) => set("vault_port", e.target.value)}
+                  placeholder="18082"
+                  className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono" />
+              </div>
+            </>
+          )}
+
+          {form.signing_mode === "air_gapped" && (
+            <div className="bg-gray-800/60 border border-orange-500/20 rounded-2xl p-4 text-sm text-gray-300">
+              <p className="font-semibold text-orange-300 mb-1">🔒 Air-Gapped Mode</p>
+              <p className="text-xs text-gray-400">Your Pi never connects to this device. When sending, the app will generate an unsigned transaction for you to transfer to the Pi (via USB drive or QR code), sign offline, then paste the signed TX back here to broadcast.</p>
+            </div>
+          )}
           <div>
             <Label className="text-gray-300 mb-1 block">Pi Vault Network</Label>
             <p className="text-xs text-gray-500 mb-2">Tells your Pi which Monero daemon to connect to. Has no effect on this app.</p>
