@@ -11,6 +11,8 @@ import NoWallet from "@/components/wallet/NoWallet";
 
 export default function Dashboard() {
   const [syncing, setSyncing] = useState(false);
+  const [githubSyncing, setGithubSyncing] = useState(false);
+  const [githubMsg, setGithubMsg] = useState(null);
 
   const { data: wallets = [], refetch: refetchWallets } = useQuery({
     queryKey: ["wallets"],
