@@ -37,6 +37,11 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
+      <Route path="/" element={<Dashboard />} />
+      <Route path="/Dashboard" element={<Dashboard />} />
+      <Route path="/Send" element={<Send />} />
+      <Route path="/Receive" element={<Receive />} />
+      <Route path="/Setup" element={<Setup />} />
       {/* Add your page Route elements here */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
