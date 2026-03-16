@@ -68,6 +68,8 @@ export default function Setup() {
             <Wifi className="w-4 h-4 text-orange-400 inline mr-2" />
             {form.signing_mode === "air_gapped"
               ? "Air-gapped mode: your Pi never connects to this device. Transactions are signed offline and transferred manually."
+              : form.signing_mode === "bluetooth"
+              ? "Bluetooth P2P mode: send XMR directly to a nearby device like handing over cash — no internet or vault IP required."
               : "Your Raspberry Pi runs a local signing server. Enter its local IP address to connect over your private WiFi network. Keys never leave the Pi."
             }
           </div>
