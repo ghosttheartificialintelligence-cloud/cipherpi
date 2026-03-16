@@ -82,15 +82,31 @@ export default function WalletTab() {
         </select>
       </div>
 
+      {showScanner && (
+        <QRScanner
+          onScan={(address) => { setRecipientAddress(address); setShowScanner(false); }}
+          onClose={() => setShowScanner(false)}
+        />
+      )}
+
       {/* Recipient */}
       <div className="mb-4">
         <Label className="text-xs text-gray-500 uppercase tracking-wider mb-2 block">Recipient Address</Label>
-        <Input
-          value={recipientAddress}
-          onChange={(e) => setRecipientAddress(e.target.value)}
-          placeholder="4... or 8..."
-          className="bg-gray-800 border-gray-700 text-white rounded-xl placeholder:text-gray-600 font-mono text-xs h-12"
-        />
+        <div className="relative">
+          <Input
+            value={recipientAddress}
+            onChange={(e) => setRecipientAddress(e.target.value)}
+            placeholder="4... or 8..."
+            className="bg-gray-800 border-gray-700 text-white rounded-xl placeholder:text-gray-600 font-mono text-xs h-12 pr-12"
+          />
+          <button
+            type="button"
+            onClick={() => setShowScanner(true)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-orange-400 hover:text-orange-300 transition-colors"
+          >
+            <QrCode className="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
       {/* Amount */}
