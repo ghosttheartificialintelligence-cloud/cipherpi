@@ -1,0 +1,172 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { base44 } from "@/api/base44Client";
+import { Shield, Wifi, Key, ChevronRight, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export default function Setup() {
+  const navigate = useNavigate();
+  const [step, setStep] = useState(1);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({
+    label: "My XMR Vault",
+    vault_ip: "",
+    vault_port: "18082",
+    primary_address: "",
+    view_key_public: "",
+    spend_key_public: "",
+    network: "mainnet",
+  });
+
+  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+
+  const handleFinish = async () => {
+    setSaving(true);
+    await base44.entities.Wallet.create({ ...form, sync_status: "disconnected" });
+    navigate("/Dashboard");
+  };
+
+  const steps = [
+    { num: 1, label: "Pi Vault" },
+    { num: 2, label: "Wallet Keys" },
+    { num: 3, label: "Confirm" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-950 text-white px-4 pt-12">
+      {/* Header */}
+      <div className="flex items-center gap-2 mb-8">
+        <Shield className="w-6 h-6 text-orange-400" />
+        <span className="text-xl font-bold text-orange-400">XMR Vault Setup</span>
+      </div>
+
+      {/* Steps */}
+      <div className="flex items-center gap-2 mb-8">
+        {steps.map((s, i) => (
+          <div key={s.num} className="flex items-center gap-2 flex-1">
+            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+              step >= s.num ? "bg-orange-500 text-white" : "bg-gray-800 text-gray-500"
+            }`}>
+              {s.num}
+            </div>
+            <span className={`text-xs ${step >= s.num ? "text-orange-300" : "text-gray-600"}`}>{s.label}</span>
+            {i < steps.length - 1 && <div className="flex-1 h-px bg-gray-700 mx-1" />}
+          </div>
+        ))}
+      </div>
+
+      {/* Step 1: Pi connection */}
+      {step === 1 && (
+        <div className="space-y-5">
+          <div className="bg-gray-800/60 border border-orange-500/20 rounded-2xl p-4 text-sm text-gray-300 mb-4">
+            <Wifi className="w-4 h-4 text-orange-400 inline mr-2" />
+            Your Raspberry Pi runs a local signing server. Enter its local IP address to connect over your private WiFi network. Keys never leave the Pi.
+          </div>
+
+          <div>
+            <Label className="text-gray-300 mb-1 block">Wallet Name</Label>
+            <Input value={form.label} onChange={(e) => set("label", e.target.value)}
+              className="bg-gray-800 border-gray-700 text-white rounded-xl" />
+          </div>
+          <div>
+            <Label className="text-gray-300 mb-1 block">Pi Vault IP (local network)</Label>
+            <Input value={form.vault_ip} onChange={(e) => set("vault_ip", e.target.value)}
+              placeholder="e.g. 192.168.1.50"
+              className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono" />
+          </div>
+          <div>
+            <Label className="text-gray-300 mb-1 block">Port</Label>
+            <Input value={form.vault_port} onChange={(e) => set("vault_port", e.target.value)}
+              placeholder="18082"
+              className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono" />
+          </div>
+          <div>
+            <Label className="text-gray-300 mb-1 block">Network</Label>
+            <div className="flex gap-2">
+              {["mainnet", "stagenet", "testnet"].map((n) => (
+                <button key={n} onClick={() => set("network", n)}
+                  className={`flex-1 py-2 rounded-xl text-sm font-semibold border transition-all ${
+                    form.network === n ? "border-orange-500 bg-orange-500/10 text-orange-400" : "border-gray-700 bg-gray-800 text-gray-500"
+                  }`}>
+                  {n}
+                </button>
+              ))}
+            </div>
+          </div>
+          <Button onClick={() => setStep(2)} disabled={!form.vault_ip}
+            className="w-full bg-orange-500 hover:bg-orange-600 h-12 rounded-xl font-semibold gap-2">
+            Next <ChevronRight className="w-4 h-4" />
+          </Button>
+        </div>
+      )}
+
+      {/* Step 2: Wallet keys */}
+      {step === 2 && (
+        <div className="space-y-5">
+          <div className="bg-gray-800/60 border border-orange-500/20 rounded-2xl p-4 text-sm text-gray-300 mb-4">
+            <Key className="w-4 h-4 text-orange-400 inline mr-2" />
+            Enter your <strong className="text-orange-300">public</strong> keys only. Your spend key (private) stays on the Pi and is never entered here.
+          </div>
+          <div>
+            <Label className="text-gray-300 mb-1 block">Primary Address</Label>
+            <Input value={form.primary_address} onChange={(e) => set("primary_address", e.target.value)}
+              placeholder="4... (95 characters)"
+              className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono text-xs" />
+          </div>
+          <div>
+            <Label className="text-gray-300 mb-1 block">Public View Key</Label>
+            <Input value={form.view_key_public} onChange={(e) => set("view_key_public", e.target.value)}
+              placeholder="64-character hex"
+              className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono text-xs" />
+          </div>
+          <div>
+            <Label className="text-gray-300 mb-1 block">Public Spend Key</Label>
+            <Input value={form.spend_key_public} onChange={(e) => set("spend_key_public", e.target.value)}
+              placeholder="64-character hex"
+              className="bg-gray-800 border-gray-700 text-white rounded-xl font-mono text-xs" />
+          </div>
+          <div className="flex gap-3">
+            <Button onClick={() => setStep(1)} variant="outline"
+              className="flex-1 h-12 rounded-xl border-gray-700 text-gray-300 bg-transparent">Back</Button>
+            <Button onClick={() => setStep(3)} disabled={!form.primary_address}
+              className="flex-1 bg-orange-500 hover:bg-orange-600 h-12 rounded-xl font-semibold gap-2">
+              Next <ChevronRight className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Step 3: Confirm */}
+      {step === 3 && (
+        <div className="space-y-4">
+          <div className="bg-gray-800 border border-gray-700 rounded-2xl p-5 space-y-3 text-sm">
+            {[
+              ["Wallet", form.label],
+              ["Pi Vault IP", `${form.vault_ip}:${form.vault_port}`],
+              ["Network", form.network],
+              ["Address", form.primary_address?.slice(0, 16) + "..." + form.primary_address?.slice(-8)],
+            ].map(([k, v]) => (
+              <div key={k} className="flex justify-between">
+                <span className="text-gray-500">{k}</span>
+                <span className="text-orange-300 font-mono text-xs">{v}</span>
+              </div>
+            ))}
+          </div>
+          <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-3 text-xs text-green-400">
+            ✓ Private spend key stays on the Pi vault — this device handles only viewing and broadcasting.
+          </div>
+          <div className="flex gap-3 pt-2">
+            <Button onClick={() => setStep(2)} variant="outline"
+              className="flex-1 h-12 rounded-xl border-gray-700 text-gray-300 bg-transparent">Back</Button>
+            <Button onClick={handleFinish} disabled={saving}
+              className="flex-1 bg-orange-500 hover:bg-orange-600 h-12 rounded-xl font-semibold">
+              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : "Launch Wallet"}
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
