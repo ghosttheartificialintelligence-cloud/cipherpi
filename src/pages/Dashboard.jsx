@@ -105,6 +105,12 @@ export default function Dashboard() {
         </div>
       </div>
 
+      {githubMsg && (
+        <div className={`mx-4 mb-2 px-3 py-2 rounded-xl text-xs font-mono ${githubMsg.ok ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
+          {githubMsg.ok ? '✓' : '✗'} {githubMsg.text}
+        </div>
+      )}
+
       {/* Balance */}
       <div className="px-4 pb-6">
         <BalanceCard wallet={wallet} onSync={handleSync} syncing={syncing} />
