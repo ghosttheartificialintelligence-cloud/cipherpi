@@ -45,6 +45,7 @@ const AuthenticatedApp = () => {
       <Route path="/Receive" element={<Receive />} />
       <Route path="/Setup" element={<Setup />} />
       <Route path="/History" element={<History />} />
+      <Route path="/MoneroPay" element={<MoneroPay />} />
       {/* Add your page Route elements here */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
