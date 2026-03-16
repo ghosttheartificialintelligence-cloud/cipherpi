@@ -11,6 +11,7 @@ import Send from "./pages/Send";
 import Receive from "./pages/Receive";
 import Setup from "./pages/Setup";
 import History from "./pages/History";
+import MoneroPay from "./pages/MoneroPay";
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
