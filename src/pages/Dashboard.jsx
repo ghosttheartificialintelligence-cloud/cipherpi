@@ -90,7 +90,7 @@ export default function Dashboard() {
       <div className="flex gap-3 px-4 pb-6">
         <Link to="/Send" className="flex-1">
           <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold h-12 rounded-xl gap-2">
-            <Send className="w-4 h-4" /> Send
+            <SendHorizonal className="w-4 h-4" /> Send
           </Button>
         </Link>
         <Link to="/Receive" className="flex-1">
