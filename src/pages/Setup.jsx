@@ -140,7 +140,7 @@ export default function Setup() {
                 { value: "stagenet", desc: "Test funds" },
                 { value: "testnet", desc: "Dev only" },
               ].map((n) => (
-                <button key={n.value} onClick={() => set("network", n.value)}
+                <button type="button" key={n.value} onClick={() => set("network", n.value)}
                   className={`flex-1 py-2 px-1 rounded-xl text-sm font-semibold border transition-all flex flex-col items-center gap-0.5 ${
                     form.network === n.value ? "border-orange-500 bg-orange-500/10 text-orange-400" : "border-gray-700 bg-gray-800 text-gray-500"
                   }`}>
