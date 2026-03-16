@@ -24,6 +24,7 @@ export default function Send() {
   });
   const wallet = wallets[0] || null;
   const isAirGapped = wallet?.signing_mode === "air_gapped";
+  const isBluetooth = wallet?.signing_mode === "bluetooth";
 
   // --- Local network flow ---
   const handleSendNetwork = async () => {
