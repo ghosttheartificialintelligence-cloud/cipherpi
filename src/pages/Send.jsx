@@ -220,13 +220,31 @@ export default function Send() {
 
       <div className="space-y-5">
         <div>
-          <Label className="text-gray-300 mb-1 block">Recipient Address</Label>
+          <div className="flex items-center justify-between mb-1">
+            <Label className="text-gray-300">Recipient Address</Label>
+            {toAddress && (
+              <button
+                type="button"
+                onClick={() => setShowQR(!showQR)}
+                className="flex items-center gap-1 text-xs text-orange-400 hover:text-orange-300 transition-colors"
+              >
+                <QrCode className="w-3.5 h-3.5" />
+                {showQR ? "Hide QR" : "Show QR"}
+              </button>
+            )}
+          </div>
           <Textarea
             value={toAddress}
-            onChange={(e) => setToAddress(e.target.value)}
+            onChange={(e) => { setToAddress(e.target.value); setShowQR(false); }}
             placeholder="4... Monero address"
             className="bg-gray-800 border-gray-700 text-white placeholder:text-gray-600 rounded-xl resize-none h-20 font-mono text-xs"
           />
+          {showQR && toAddress && (
+            <div className="mt-3 flex flex-col items-center bg-white rounded-2xl p-4">
+              <QRCodeSVG value={toAddress} size={200} />
+              <p className="text-gray-500 text-xs mt-2 font-mono break-all text-center">{toAddress}</p>
+            </div>
+          )}
         </div>
 
         <div>
