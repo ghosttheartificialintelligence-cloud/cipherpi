@@ -126,6 +126,12 @@ export default function WalletTab() {
         </div>
       </div>
 
+      {/* Exchange Rate */}
+      <ExchangeRate xmrAmount={parseFloat(amount) || 0} />
+
+      {/* Address Book */}
+      <AddressBook onSelect={(addr) => setRecipientAddress(addr)} />
+
       {sentMsg && (
         <div className="mb-4 bg-green-500/10 border border-green-500/20 rounded-xl px-4 py-3 text-green-400 text-sm text-center">
           {sentMsg}
