@@ -18,6 +18,7 @@ export default function Send() {
   const [status, setStatus] = useState(null); // null | "signing" | "awaiting_paste" | "broadcasting" | "success" | "error"
   const [errorMsg, setErrorMsg] = useState("");
   const [signedTx, setSignedTx] = useState("");
+  const [showQR, setShowQR] = useState(false);
 
   const { data: wallets = [] } = useQuery({
     queryKey: ["wallets"],
