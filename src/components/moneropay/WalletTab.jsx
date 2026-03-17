@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import QRScanner from "./QRScanner";
+import ExchangeRate from "./ExchangeRate";
+import AddressBook from "./AddressBook";
 
 export default function WalletTab() {
   const queryClient = useQueryClient();
