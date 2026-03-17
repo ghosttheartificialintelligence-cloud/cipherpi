@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { RefreshCw } from "lucide-react";
 
-const CURRENCIES = ["USD", "EUR", "GBP", "JPY", "BTC"];
+const CURRENCIES = ["USD", "EUR", "CNY", "JPY", "BTC"];
 
 export default function ExchangeRate({ xmrAmount = 0 }) {
   const [rates, setRates] = useState(null);
