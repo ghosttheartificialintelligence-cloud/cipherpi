@@ -13,7 +13,7 @@ export default function ExchangeRate({ xmrAmount = 0 }) {
   const fetchRates = async () => {
     setLoading(true);
     const res = await fetch(
-      "https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=usd,eur,gbp,jpy,btc"
+      "https://api.coingecko.com/api/v3/simple/price?ids=monero&vs_currencies=usd,eur,cny,jpy,btc"
     );
     const data = await res.json();
     setRates(data.monero);
