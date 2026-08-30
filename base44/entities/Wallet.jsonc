@@ -1,0 +1,85 @@
+{
+  "name": "Wallet",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "description": "Friendly name for this wallet"
+    },
+    "primary_address": {
+      "type": "string",
+      "description": "Monero primary address (starts with 4)"
+    },
+    "view_key_public": {
+      "type": "string",
+      "description": "Public view key"
+    },
+    "spend_key_public": {
+      "type": "string",
+      "description": "Public spend key (spend key stays on Pi)"
+    },
+    "signing_mode": {
+      "type": "string",
+      "enum": [
+        "local_network",
+        "air_gapped",
+        "bluetooth"
+      ],
+      "default": "local_network",
+      "description": "How signed transactions are delivered: over local WiFi, manually via air-gap, or via Bluetooth P2P"
+    },
+    "vault_ip": {
+      "type": "string",
+      "description": "Local IP of the Raspberry Pi vault (e.g. 192.168.1.50)"
+    },
+    "vault_port": {
+      "type": "string",
+      "default": "18082",
+      "description": "Port the Pi vault server listens on"
+    },
+    "use_tor": {
+      "type": "boolean",
+      "default": false,
+      "description": "Route broadcast transactions through a Tor node"
+    },
+    "tor_proxy_url": {
+      "type": "string",
+      "description": "Tor SOCKS5 proxy or .onion broadcast endpoint (e.g. http://xmrnode.onion:18081)"
+    },
+    "network": {
+      "type": "string",
+      "enum": [
+        "mainnet",
+        "stagenet",
+        "testnet"
+      ],
+      "default": "mainnet"
+    },
+    "balance_xmr": {
+      "type": "number",
+      "description": "Last known balance in XMR"
+    },
+    "unlocked_balance_xmr": {
+      "type": "number",
+      "description": "Last known unlocked balance in XMR"
+    },
+    "last_synced": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sync_status": {
+      "type": "string",
+      "enum": [
+        "synced",
+        "syncing",
+        "error",
+        "disconnected"
+      ],
+      "default": "disconnected"
+    }
+  },
+  "required": [
+    "label",
+    "primary_address"
+  ]
+}

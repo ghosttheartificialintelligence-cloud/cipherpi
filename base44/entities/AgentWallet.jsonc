@@ -1,0 +1,66 @@
+{
+  "name": "AgentWallet",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable name for this agent (e.g. OpenClaw-1)"
+    },
+    "wallet_address": {
+      "type": "string",
+      "description": "Monero primary address for this agent"
+    },
+    "vault_ip": {
+      "type": "string",
+      "description": "Local IP where this agent's Monero wallet RPC is running"
+    },
+    "vault_port": {
+      "type": "string",
+      "default": "18083",
+      "description": "Port for the agent's wallet RPC"
+    },
+    "api_key_hash": {
+      "type": "string",
+      "description": "SHA-256 hash of the agent's API key (never store raw)"
+    },
+    "api_key_prefix": {
+      "type": "string",
+      "description": "First 8 chars of API key for display/identification"
+    },
+    "spending_limit_xmr": {
+      "type": "number",
+      "default": 1.0,
+      "description": "Max XMR per transaction"
+    },
+    "daily_limit_xmr": {
+      "type": "number",
+      "default": 10.0,
+      "description": "Max XMR per day"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended",
+        "pending"
+      ],
+      "default": "pending"
+    },
+    "description": {
+      "type": "string",
+      "description": "What this agent does"
+    },
+    "last_seen": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "total_sent_xmr": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "wallet_address"
+  ]
+}

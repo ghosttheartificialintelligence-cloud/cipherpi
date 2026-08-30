@@ -1,0 +1,59 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "wallet_id": {
+      "type": "string"
+    },
+    "tx_hash": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "in",
+        "out"
+      ]
+    },
+    "amount_xmr": {
+      "type": "number"
+    },
+    "fee_xmr": {
+      "type": "number"
+    },
+    "recipient_address": {
+      "type": "string"
+    },
+    "payment_id": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "confirmations": {
+      "type": "number",
+      "default": 0
+    },
+    "block_height": {
+      "type": "number"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "failed"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "wallet_id",
+    "direction",
+    "amount_xmr"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "PayTransaction",
+  "type": "object",
+  "properties": {
+    "from_wallet_id": {
+      "type": "string"
+    },
+    "from_wallet_label": {
+      "type": "string"
+    },
+    "recipient_address": {
+      "type": "string"
+    },
+    "amount_xmr": {
+      "type": "number"
+    },
+    "note": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "sent",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "recipient_address",
+    "amount_xmr"
+  ]
+}
